@@ -1,17 +1,17 @@
 class CodeSignCli < Formula
   desc "sslTrus code signing command-line client"
   homepage "https://www.ssltrus.cn/remotecodesigning/"
-  version "1.7.2"
+  version "1.7.4"
   depends_on :macos
 
   on_arm do
-    url "https://pccs.ssltrus.cn/oss-code-sign-client/14541/cli/signtool-darwin-arm64-v1.7.2.zip"
-    sha256 "409a5af75f7ee9d047eea6dd668a8435b590eac7f9d9528868f6cdfda34f5bbc"
+    url "https://pccs.ssltrus.cn/oss-code-sign-client/15118/cli/signtool-darwin-arm64-v1.7.4.zip"
+    sha256 "e3fb6c0b3c25d5ebe343bada9ebfc2049a9160473e0035a1b04ad8178f51c145"
   end
 
   on_intel do
-    url "https://pccs.ssltrus.cn/oss-code-sign-client/14541/cli/signtool-darwin-amd64-v1.7.2.zip"
-    sha256 "478f2ebe972d33969f072448d1aed5f96037dfb121f696bdb43698da6cb1585b"
+    url "https://pccs.ssltrus.cn/oss-code-sign-client/15118/cli/signtool-darwin-amd64-v1.7.4.zip"
+    sha256 "d4ee34a382c5f84570a98e182d80c774c972759d205199052223ddfb7c3450c6"
   end
 
   def install
