@@ -1,8 +1,8 @@
 import json
+import os
 import re
 import urllib.request
 from pathlib import Path
-
 
 SOURCE_URL = "https://pccs.ssltrus.cn/oss-code-sign-client/latest.json"
 REQUIRED = [
@@ -30,6 +30,10 @@ def load_releases():
     versions = {selected[key]["version"] for key in REQUIRED}
     if len(versions) != 1:
         raise SystemExit(f"Mismatched release versions: {sorted(versions)}")
+    version = versions.pop()
+    expected = os.environ.get("EXPECTED_VERSION")
+    if expected and version != expected:
+        raise SystemExit(f"Expected {expected}, got {version} from latest.json")
 
     for key in REQUIRED:
         release = selected[key]
@@ -42,7 +46,7 @@ def load_releases():
         if not re.fullmatch(r"[0-9a-fA-F]{64}", sha256):
             raise SystemExit(f"Invalid SHA-256: {sha256}")
 
-    return selected, next(iter(versions)).removeprefix("v")
+    return selected, version.removeprefix("v")
 
 
 def update_file(path, version, release_by_arch):

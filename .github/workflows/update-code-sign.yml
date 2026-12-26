@@ -2,6 +2,11 @@ name: Update code-sign Homebrew packages
 
 on:
   workflow_dispatch:
+    inputs:
+      version:
+        description: "Expected release tag (leave empty to use the latest version)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -20,6 +25,8 @@ jobs:
           python-version: "3.14"
 
       - name: Update Formula and Cask
+        env:
+          EXPECTED_VERSION: ${{ inputs.version }}
         run: python .github/script/update_code_sign.py
 
       - name: Validate package definitions
